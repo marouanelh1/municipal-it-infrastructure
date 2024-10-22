@@ -1,0 +1,23 @@
+name: Check municipal lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tests/Run.ps1
+        shell: powershell
+      - run: ./tests/Run.ps1
+        shell: pwsh
+      - run: ./Invoke-Lab.ps1
+        shell: pwsh
+      - run: |
+          bash -n linux/client.sh
+          bash tests/linux.sh
+        shell: bash
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          node tests/browser.cjs
+        shell: pwsh
