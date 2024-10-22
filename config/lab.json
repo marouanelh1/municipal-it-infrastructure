@@ -1,0 +1,50 @@
+{
+  "city": "Stadt Falkenbrück",
+  "domain": "falkenbrueck.test",
+  "prefix": "FB",
+  "server": "DC01",
+  "client": "PC01",
+  "linux": "LINUX01",
+  "network": {
+    "subnet": "192.168.56",
+    "serverHost": 10,
+    "linuxHost": 20,
+    "dhcpFirst": 100,
+    "dhcpLast": 199,
+    "leaseHours": 8
+  },
+  "lockSeconds": 600,
+  "departments": [
+    {
+      "code": "BUE",
+      "name": "Bürgerbüro",
+      "count": 12
+    },
+    {
+      "code": "HR",
+      "name": "Personalamt",
+      "count": 8
+    },
+    {
+      "code": "FIN",
+      "name": "Kämmerei",
+      "count": 10
+    },
+    {
+      "code": "SOZ",
+      "name": "Sozialamt",
+      "count": 10
+    },
+    {
+      "code": "IT",
+      "name": "Informationstechnik",
+      "count": 5
+    },
+    {
+      "code": "DIR",
+      "name": "Verwaltungsleitung",
+      "count": 5
+    }
+  ],
+  "changes": []
+}
