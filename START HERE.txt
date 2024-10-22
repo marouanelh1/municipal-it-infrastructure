@@ -1,0 +1,26 @@
+ACCESS DESK by Merouane Lahmar
+
+Open index.html in Chrome, Edge or Firefox. The app runs offline.
+Choose Arabic, English, French or German in the top menu.
+The app plans permissions and compares workstation results. Applying a change
+in the browser never modifies a directory or a share.
+
+1. In Customize, set the organization, departments and network. To start
+   with your own test accounts, download Roster template and edit the CSV.
+   Use the same ID prefix and department codes. Review the number of accounts
+   before choosing Replace roster. This replaces all prior changes.
+2. In Employees, select a person and plan a transfer, onboarding or departure.
+   Open Access matrix to search for an ID or team and export expected rights.
+3. In Access review, download the template. Record observed rights as None,
+   Read or Modify. Delete unchecked rows. Import the file and export any
+   differences. See docs/verification.md for Windows client reports.
+4. Export JSON to keep a portable copy. Browser storage depends on local
+   settings. On a shared computer, reset the plan in Customize by selecting
+   Restore original and then Validate & update.
+
+Optional Windows launcher
+
+Save the export as config\lab.local.json and double-click Start Lab.cmd.
+The offline plan and CSV files appear in build. Use synthetic data only.
+Run .\tests\Run.ps1 from PowerShell to check the default example.
+The isolated virtual network is covered in docs/deployment.md.
