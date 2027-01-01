@@ -1,6 +1,6 @@
 # Architecture and trust boundaries
 
-This is a fictional municipal training environment. The diagrams describe the default configuration. The HTML, CSV exports and network plan are generated locally from the selected JSON.
+I built this proof of concept for the Municipality of Oujda. The diagrams describe the configuration published here. It uses the isolated domain `oujda.test` and generated account IDs so the transfer can be reproduced without connecting to municipal systems.
 
 ```mermaid
 flowchart TD
@@ -22,11 +22,11 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    user["fb-bue001"] --> g["FB-G-BUE · global"]
-    g --> dl["FB-D-BUE · domain local"]
-    dl --> modify["FB-BUE · modify"]
-    g --> public["FB-D-Public · domain local"]
-    public --> read["FB-Public · read"]
+    user["ojd-acc001"] --> g["OJD-G-ACC · global"]
+    g --> dl["OJD-D-ACC · domain local"]
+    dl --> modify["OJD-ACC · modify"]
+    g --> public["OJD-D-Public · domain local"]
+    public --> read["OJD-Public · read"]
 ```
 
 The account joins a global group, which belongs to domain-local resource groups. Permissions attach to resource groups. A transfer changes the global membership and logon script. The account ID stays the same. Sign out completely and sign in again before checking results. Revoking group membership does not revoke already open sessions instantly.

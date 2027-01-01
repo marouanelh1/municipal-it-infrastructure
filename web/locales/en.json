@@ -98,5 +98,13 @@
   "badNetwork": "Network / lock interval",
   "badDepartments": "Departments / changes",
   "badChange": "Invalid change for ",
-  "empty": "At least one account is required"
+  "empty": "At least one account is required",
+  "oujda": "Municipality of Oujda",
+  "proofOfConcept": "Proof of concept",
+  "deptACC": "Reception",
+  "deptRH": "Human resources",
+  "deptFIN": "Finance",
+  "deptSOC": "Social services",
+  "deptIT": "IT",
+  "deptDIR": "Administration"
 }

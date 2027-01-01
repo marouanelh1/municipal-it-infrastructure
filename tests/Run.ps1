@@ -24,6 +24,7 @@ $build=Join-Path $root 'build/test'
 $null=& "$root/Invoke-Lab.ps1" -OutputPath $build
 $path="$root/config/lab.json"
 $cfg=Read-LabConfig $path
+Confirm-Test ($cfg.city -ceq 'Oujda' -and $cfg.domain -ceq 'oujda.test' -and $cfg.prefix -ceq 'OJD') 'Oujda proof of concept'
 $roster=@(Get-LabRoster $cfg)
 $matrix=@(Import-Csv "$build/expected-access.csv")
 Confirm-Test ($roster.Count -eq 50 -and $matrix.Count -eq 350) '50 x 7 default model'
@@ -33,18 +34,18 @@ Confirm-Test (@($matrix | Where-Object Expected -eq None).Count -eq 250) 'no oth
 Confirm-Test ((Get-LabNetwork $cfg).Server -eq '192.168.56.10') 'network'
 Confirm-Test ((Get-Content "$build/index.html" -Raw -Encoding UTF8).Contains($cfg.city)) 'organization exported'
 Confirm-Test ((Get-Content "$build/index.html" -Raw -Encoding UTF8).Replace([string][char]13,'') -eq (Get-Content "$root/index.html" -Raw -Encoding UTF8).Replace([string][char]13,'')) 'checked-in app is current'
-$cfg.changes=@(@{action='join';id='fb-demo';department='IT'},@{action='move';id='fb-demo';department='HR'})
-$person=Get-LabRoster $cfg | Where-Object Id -eq fb-demo
-Confirm-Test ($person.Department -eq 'HR') 'join and move'
-Confirm-Test ((Get-LabAccess $cfg $person | Where-Object Share -eq FB-IT).Expected -eq 'None') 'no stale IT grant'
-$cfg.changes+=@{action='leave';id='fb-demo'}
-$person=Get-LabRoster $cfg | Where-Object Id -eq fb-demo
+$cfg.changes=@(@{action='join';id='ojd-demo';department='IT'},@{action='move';id='ojd-demo';department='RH'})
+$person=Get-LabRoster $cfg | Where-Object Id -eq ojd-demo
+Confirm-Test ($person.Department -eq 'RH') 'join and move'
+Confirm-Test ((Get-LabAccess $cfg $person | Where-Object Share -eq OJD-IT).Expected -eq 'None') 'no stale IT grant'
+$cfg.changes+=@{action='leave';id='ojd-demo'}
+$person=Get-LabRoster $cfg | Where-Object Id -eq ojd-demo
 Confirm-Test (@(Get-LabAccess $cfg $person | Where-Object Expected -ne None).Count -eq 0) 'leaver has no access'
-$cfg.changes+=@{action='move';id='fb-demo';department='IT'}
+$cfg.changes+=@{action='move';id='ojd-demo';department='IT'}
 Confirm-Rejected { Get-LabRoster $cfg } 'departed'
-$cfg.changes=@(@{action='join';id='fb-it001';department='IT'})
+$cfg.changes=@(@{action='join';id='ojd-it001';department='IT'})
 Confirm-Rejected { Get-LabRoster $cfg } 'duplicate ID'
-$cfg.changes=@(@{action='move';id='fb-it001';department='BAD'})
+$cfg.changes=@(@{action='move';id='ojd-it001';department='BAD'})
 Confirm-Rejected { Get-LabRoster $cfg } 'unknown department'
 function Test-InvalidPlan($Mutator,$Expected) {
     $v=Read-LabConfig $path
@@ -55,16 +56,16 @@ function Test-InvalidPlan($Mutator,$Expected) {
 Test-InvalidPlan { param($v) $v.domain='office.example.com' } 'domain'
 Test-InvalidPlan { param($v) $v.network.linuxHost=150 } 'overlaps'
 Test-InvalidPlan { param($v) $v.network.subnet='172.32.42' } 'private'
-Test-InvalidPlan { param($v) $v.departments[1].code='BUE' } 'unique'
+Test-InvalidPlan { param($v) $v.departments[1].code='ACC' } 'unique'
 Test-InvalidPlan { param($v) $v.departments[0].code='../' } 'department code'
 Test-InvalidPlan { param($v) $v.linux=$v.server } 'computer names'
 Confirm-Rejected { & "$root/Invoke-Lab.ps1" -Task All -Apply -IsolatedLab -ConfirmDomain wrong.test } 'requires'
 Confirm-Test ((& "$root/Invoke-Lab.ps1" -Task All) -like 'Preview only*') 'dry run'
 # Small AD test double. No AD module is called in these tests.
 $cfg=Read-LabConfig $path
-$dn='DC=falkenbrueck,DC=test'
-$base="OU=FB-Lab,$dn"
-$marker="MunicipalLab/FB/$($cfg.domain)"
+$dn='DC=oujda,DC=test'
+$base="OU=OJD-Lab,$dn"
+$marker="MunicipalLab/OJD/$($cfg.domain)"
 $script:fake=$null
 $script:writes=0
 function Get-ADUser { param($Filter,$Properties) $script:fake }
@@ -85,14 +86,14 @@ function Remove-ADGroupMember { param($Identity,$Members,$Confirm) $script:write
 function Disable-ADAccount { param($Identity) $script:writes++; $script:fake.Enabled=$false }
 $who=$roster[0]
 Sync-LabPerson $cfg $who $base $marker
-Confirm-Test (!$fake.Enabled -and $fake.ScriptPath -eq 'FB-BUE.cmd') 'disabled staging'
+Confirm-Test (!$fake.Enabled -and $fake.ScriptPath -eq 'OJD-ACC.cmd') 'disabled staging'
 $before=$writes
 Sync-LabPerson $cfg $who $base $marker
 Confirm-Test ($before -eq $writes) 'repeat skips account changes'
 $fake.Enabled=$true
 $who.Department='IT'
 Sync-LabPerson $cfg $who $base $marker
-Confirm-Test ($fake.MemberOf.Count -eq 1 -and $fake.MemberOf[0] -eq "CN=FB-G-IT,OU=Groups,$base") 'transfer revokes former group'
+Confirm-Test ($fake.MemberOf.Count -eq 1 -and $fake.MemberOf[0] -eq "CN=OJD-G-IT,OU=Groups,$base") 'transfer revokes former group'
 Confirm-Test ((Get-LabInventory $cfg @($who) $dn $marker).Matches) 'audit transfer'
 $who.State='Departed'
 Sync-LabPerson $cfg $who $base $marker

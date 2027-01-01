@@ -1,4 +1,5 @@
 ACCESS DESK by Merouane Lahmar
+Municipality of Oujda, Morocco | Proof of concept
 
 Open index.html in Chrome, Edge or Firefox. The app runs offline.
 Choose Arabic, English, French or German in the top menu.

@@ -98,5 +98,13 @@
   "badNetwork": "Netz oder Sperrzeit",
   "badDepartments": "Ämter oder Änderungen",
   "badChange": "Ungültige Änderung für ",
-  "empty": "Mindestens ein Konto erforderlich"
+  "empty": "Mindestens ein Konto erforderlich",
+  "oujda": "Stadt Oujda",
+  "proofOfConcept": "Machbarkeitsnachweis",
+  "deptACC": "Empfang",
+  "deptRH": "Personal",
+  "deptFIN": "Finanzen",
+  "deptSOC": "Soziales",
+  "deptIT": "IT",
+  "deptDIR": "Verwaltung"
 }

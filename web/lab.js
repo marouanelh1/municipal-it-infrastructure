@@ -57,6 +57,18 @@ function roster(config) {
 function rights(u,d){
   return rightBadge(expected(u,d));
 }
+// Localize default labels without changing custom names or exported identifiers.
+function cityName(){
+  return c.city==='Oujda'?t('oujda'):c.city;
+}
+function departmentName(department){
+  const key='dept'+department.code;
+  return c.city==='Oujda' && department.name===messages.fr[key]?t(key):department.name;
+}
+function departmentSearch(user){
+  const dept=c.departments.find(d=>d.code===user.department);
+  return [user.id,dept.code,dept.name,departmentName(dept)].join(' ').toLowerCase();
+}
 function directory(users){
   const u=users.find(p=>p.id===selected)||users[0];selected=u.id;
   return title(t('employees'),t('employeesIntro'))+
@@ -65,7 +77,7 @@ function directory(users){
   <div class="row">${tag(u.active?u.department:t('departed'),u.active?'green':'gray')}${u.active?tag(c.prefix+'-G-'+u.department):''}</div>
   <label>${t('action')}<select id="action">${u.active?`<option value="move">${t('move')}</option><option value="leave">${t('leave')}</option>`:''}<option value="join">${t('join')}</option></select></label>
   <label id="newid">ID<input id="joinId" dir="ltr" maxlength="19" placeholder="${c.prefix.toLowerCase()}-demo01"></label>
-  <label id="dept">${t('destination')}<select id="dest">${c.departments.map(d=>`<option value="${d.code}">${esc(d.name)}</option>`).join('')}</select></label>
+  <label id="dept">${t('destination')}<select id="dest">${c.departments.map(d=>`<option value="${d.code}">${esc(departmentName(d))}</option>`).join('')}</select></label>
   <button class="primary">${t('applyChange')}</button></form>
   <p role="status" id="msg">${esc(message)}</p></section>
   <section class="card"><h2>${t('expectedAccess')} · ${u.id}</h2>
@@ -76,7 +88,7 @@ function directory(users){
 function matrix(users){
   return title(t('matrix'),t('matrixIntro'))+
   `<section class="card"><div class="split toolbar"><input id="filter" type="search" aria-label="${t('search')}" placeholder="${t('search')}"><button id="expectedCsv">${t('exportCsv')}</button></div><div class="scroll"><table><thead><tr><th>ID</th><th>${t('team')}</th>${c.departments.map(d=>`<th>${d.code}</th>`).join('')}<th>Public</th></tr></thead><tbody>
-  ${users.map(u=>`<tr data-search="${esc([u.id,u.department,c.departments.find(d=>d.code===u.department).name].join(" ").toLowerCase())}"><td><button class="link mono" data-tab="1" data-id="${u.id}">${u.id}</button></td><td>${u.active?u.department:'—'}</td>${c.departments.map(d=>`<td>${rights(u,d.code)}</td>`).join('')}<td>${rights(u,'Public')}</td></tr>`).join('')}</tbody></table></div></section>`
+  ${users.map(u=>`<tr data-search="${esc(departmentSearch(u))}"><td><button class="link mono" data-tab="1" data-id="${u.id}">${u.id}</button></td><td>${u.active?u.department:'—'}</td>${c.departments.map(d=>`<td>${rights(u,d.code)}</td>`).join('')}<td>${rights(u,'Public')}</td></tr>`).join('')}</tbody></table></div></section>`
 }
 function edit(){
   const field=(key,label,value,type='text')=>`<label>${label}<input type="${type}" dir="auto" data-key="${key}" value="${esc(value)}"></label>`;
@@ -198,11 +210,11 @@ function overview(users){
   const counts=c.departments.map(d=>current.filter(u=>u.department===d.code).length);
   const items=[[current.length,t('assigned'),1],[counts.length,t('departments'),0],[counts.length+1,t('shares'),2],[c.changes.length,t('changes'),4]];
   const nodes=[[c.server,'AD DS, DNS, DHCP & SMB',n.serverHost],[c.client,'Windows 11 Pro','DHCP'],[c.linux,'Ubuntu',n.linuxHost]];
-  return `<div class="split"><div><h1 dir="auto">${esc(c.city)}</h1><span class="mono" dir="ltr">${c.domain}</span></div>
+  return `<div class="split"><div><h1 dir="auto">${esc(cityName())}</h1><div class="row"><span class="mono" dir="ltr">${c.domain}</span>${c.city==='Oujda'?tag(t('proofOfConcept')):''}</div></div>
     <button class="primary" data-tab="1">${t('transfer')} ${language==='ar'?'←':'→'}</button></div>
     ${summary(items)}
     <div class="grid"><section class="card"><div class="split"><h2>${t('byDepartment')}</h2><button class="link" data-tab="3">${t('edit')}</button></div>
-    ${c.departments.map((d,i)=>`<div class="bar"><span>${esc(d.name)}</span><i><em style="width:${100*counts[i]/Math.max(1,...counts)}%"></em></i><b>${counts[i]}</b></div>`).join('')}
+    ${c.departments.map((d,i)=>`<div class="bar"><span>${esc(departmentName(d))}</span><i><em style="width:${100*counts[i]/Math.max(1,...counts)}%"></em></i><b>${counts[i]}</b></div>`).join('')}
     <button data-tab="2" class="link">${t('viewMatrix')} ${language==='ar'?'←':'→'}</button></section>
     <section class="card"><h2>${t('network')}</h2>${tag(n.subnet+'.0/24','gray')}
     ${nodes.map(([name,desc,ip])=>`<div class="node split"><div><b>${name}</b><small>${desc}</small></div><code>${ip==='DHCP'?ip:n.subnet+'.'+ip}</code></div>`).join('')}
@@ -305,7 +317,7 @@ function render(){
   document.documentElement.lang=language;
   document.documentElement.dir=language==='ar'?'rtl':'ltr';
   $('nav').setAttribute('aria-label',t('menu'));
-  document.title=c.city+' · Access Desk';
+  document.title=cityName()+' · Access Desk';
   $('nav').innerHTML=names.map((label,i)=>`<button data-tab="${i}" class="${i===tab?'active':''}" ${i===tab?'aria-current="page"':''}>${svg(icons[i])}${label}</button>`).join('');
   $('mode').textContent=t('offline');
   $('guard').textContent=t('guard');

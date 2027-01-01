@@ -1,6 +1,6 @@
-# Verification and helpdesk exercises
+# Verifying the Oujda proof of concept
 
-I use the browser to plan rights and the Windows client to measure them. The [transfer example](transfer.md) uses fictional reports.
+I use the browser to plan rights and the Windows client to measure them. The [transfer example](transfer.md) includes two CSV files for repeating the comparison offline.
 
 ## Offline checks
 
@@ -8,7 +8,7 @@ From the repository root, run `./tests/Run.ps1`. The suite checks parsing, defau
 
 For UI tests with Chrome and Node.js installed, install Playwright locally with `npm install --no-save --ignore-scripts playwright@1.56.1` then run `node tests/browser.cjs`. For Bash checks, first generate the default plan, then run `bash -n linux/client.sh` and `bash tests/linux.sh`. The Linux test uses fake commands, never a live realm. CI runs only offline checks.
 
-## Practical exercises
+## Troubleshooting
 
 | Ticket | Investigate | Resolve and verify |
 |---|---|---|
@@ -23,7 +23,7 @@ For UI tests with Chrome and Node.js installed, install Playwright locally with 
 
 > Guten Tag, ich prüfe zuerst, ob nur Ihr Laufwerk fehlt oder ob auch andere Personen betroffen sind. Bitte speichern Sie Ihre Arbeit. Nach der Änderung melden Sie sich einmal vollständig ab und wieder an. Können Sie jetzt auf die Unterlagen Ihres neuen Amtes zugreifen?
 
-## VM acceptance record
+## VM acceptance record template
 
 Copy this table to an ignored evidence file and enter the actual machine, date, expected and observed behavior, plus a redacted screenshot for each step. Leave untested cases open.
 
@@ -31,15 +31,15 @@ Copy this table to an ignored evidence file and enter the actual machine, date, 
 |---|---|---|
 | Lease and DNS | PC01 gets a pool address, DC resolves to .10 | Pending |
 | Staged identities | All 50 initially disabled | Pending |
-| Activated user | H writable, P readable, HR inaccessible for a BUE employee | Pending |
-| Move BUE to IT | New login loses BUE access and gains IT access | Pending |
+| Activated user | H writable, P readable, RH inaccessible for a ACC employee | Pending |
+| Move ACC to IT | New login loses ACC access and gains IT access | Pending |
 | Offboard | Disabled, no lab memberships, new sign-in rejected | Pending |
 | Linux | DNS discovery, domain join and assigned SMB share visible | Pending |
 | Workstation policy | PC locks after 600 seconds | Pending |
 
 ## Compare a workstation report
 
-Open **Access review** in the HTML app. Download the template and keep only rows you have checked. The CSV header is `Id,Share,Observed`. One row might read `fb-bue001,FB-IT,None`. Use the same plan and sign-in session for all checks in a file. Each pair of account and share must be unique.
+Open **Access review** in the HTML app. Download the template and keep only rows you have checked. The CSV header is `Id,Share,Observed`. One row might read `ojd-acc001,OJD-IT,None`. Use the same plan and sign-in session for all checks in a file. Each pair of account and share must be unique.
 
 In the isolated Windows client VM, use the same plan as the dashboard and run the following command as the assigned user after signing in again.
 

@@ -1,7 +1,7 @@
 {
-  "city": "Stadt Falkenbrück",
-  "domain": "falkenbrueck.test",
-  "prefix": "FB",
+  "city": "Oujda",
+  "domain": "oujda.test",
+  "prefix": "OJD",
   "server": "DC01",
   "client": "PC01",
   "linux": "LINUX01",
@@ -16,33 +16,33 @@
   "lockSeconds": 600,
   "departments": [
     {
-      "code": "BUE",
-      "name": "Bürgerbüro",
+      "code": "ACC",
+      "name": "Accueil",
       "count": 12
     },
     {
-      "code": "HR",
-      "name": "Personalamt",
+      "code": "RH",
+      "name": "Ressources humaines",
       "count": 8
     },
     {
       "code": "FIN",
-      "name": "Kämmerei",
+      "name": "Finances",
       "count": 10
     },
     {
-      "code": "SOZ",
-      "name": "Sozialamt",
+      "code": "SOC",
+      "name": "Affaires sociales",
       "count": 10
     },
     {
       "code": "IT",
-      "name": "Informationstechnik",
+      "name": "Informatique",
       "count": 5
     },
     {
       "code": "DIR",
-      "name": "Verwaltungsleitung",
+      "name": "Direction",
       "count": 5
     }
   ],

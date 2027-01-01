@@ -98,5 +98,13 @@
   "badNetwork": "Réseau ou délai de verrouillage",
   "badDepartments": "Services ou modifications",
   "badChange": "Modification incorrecte pour ",
-  "empty": "Au moins un compte est requis"
+  "empty": "Au moins un compte est requis",
+  "oujda": "Commune d’Oujda",
+  "proofOfConcept": "Preuve de concept",
+  "deptACC": "Accueil",
+  "deptRH": "Ressources humaines",
+  "deptFIN": "Finances",
+  "deptSOC": "Affaires sociales",
+  "deptIT": "Informatique",
+  "deptDIR": "Direction"
 }
